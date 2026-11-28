@@ -28,3 +28,8 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Storefront architecture
+- Keep Shopify catalog queries and cart mutations in browser-safe `src/lib/shopify.ts`, with TanStack Query loaders for reads; this keeps provider-specific logic out of page layouts.
+- Use a single persisted Zustand cart, hydrated after mount and synchronized with Shopify on changes and tab return; this preserves server/client consistency and authoritative cart totals.
+- Keep customer-story uploads as explicitly temporary browser previews until a managed publishing workflow is added; this prevents pretending local media is published or durable.
